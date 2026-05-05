@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Courtside V2 - Explore Venues</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#3d2f00",
+                        "on-primary-fixed-variant": "#6a3b00",
+                        "primary-container": "#ff9500",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-container": "#004764",
+                        "outline": "#a38d7a",
+                        "on-primary": "#4b2800",
+                        "on-primary-container": "#643700",
+                        "primary": "#ffbd7f",
+                        "tertiary-container": "#00bbfe",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "surface-container-highest": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "on-error": "#690005",
+                        "tertiary": "#8ad3ff",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-secondary-fixed-variant": "#584400",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#241a00",
+                        "surface": "#0b1326",
+                        "on-secondary-container": "#6e5700",
+                        "on-surface-variant": "#dbc2ad",
+                        "inverse-on-surface": "#283044",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffecc0",
+                        "on-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#f1c100",
+                        "inverse-primary": "#8c5000",
+                        "on-tertiary-fixed": "#001e2d",
+                        "outline-variant": "#554334",
+                        "surface-bright": "#31394d",
+                        "secondary-container": "#fecb00",
+                        "on-primary-fixed": "#2d1600",
+                        "surface-tint": "#ffb874",
+                        "surface-container": "#171f33",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed": "#ffdcbf",
+                        "secondary-fixed": "#ffe08b",
+                        "on-tertiary": "#00344a",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#ffb874",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#131b2e",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "1rem",
+                        "gutter": "24px",
+                        "md": "1.5rem",
+                        "unit": "4px",
+                        "xs": "0.5rem",
+                        "xl": "4rem",
+                        "lg": "2.5rem",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Outfit"],
+                        "body-lg": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-xl": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "label-sm": ["Outfit"],
+                        "lexend": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .glass-bg {
+            background: rgba(11, 19, 38, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-bg-hover:hover {
+            background: rgba(11, 19, 38, 0.8);
+            border: 1px solid rgba(255, 189, 127, 0.3);
+        }
+
+        .action-primary {
+            background: linear-gradient(135deg, theme('colors.primary') 0%, theme('colors.primary-container') 100%);
+            color: theme('colors.on-primary');
+        }
+
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .magnetic-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .card-hover {
+            transition: all 0.4s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-primary selection:text-on-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 border-b border-white/10 bg-slate-950/40 backdrop-blur-md shadow-2xl shadow-black/40">
+<div class="flex justify-between items-center max-w-[1280px] mx-auto px-8 h-20">
+<!-- Brand -->
+<div class="text-2xl font-black italic tracking-tighter text-white dark:text-white font-lexend">
+                COURTSIDE V2
+            </div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex space-x-8 font-lexend font-medium tracking-tight">
+<a class="text-orange-500 font-bold border-b-2 border-orange-500 pb-1" href="#">Explore</a>
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-3 py-2" href="#">Bookings</a>
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-3 py-2" href="#">Memberships</a>
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-3 py-2" href="#">Concierge</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center space-x-6">
+<!-- Search Bar -->
+<div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-2 border border-white/10 focus-within:border-primary transition-colors">
+<span class="material-symbols-outlined text-slate-400 mr-2 text-sm">search</span>
+<input id="searchVenue" class="bg-transparent border-none outline-none text-white text-sm placeholder-slate-500 w-48 focus:ring-0" placeholder="Search venues..." type="text"/>
+</div>
+<button class="text-slate-300 font-medium hover:text-white transition-colors font-lexend text-sm">Sign In</button>
+<button class="action-primary font-lexend font-semibold text-sm px-6 py-2.5 rounded-full magnetic-btn magnetic-physics ease-out duration-500">Book Now</button>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Sticky Filter Bar -->
+<div class="sticky top-20 w-full z-40 bg-surface-container/90 backdrop-blur-xl border-b border-white/10 py-4 shadow-lg shadow-black/20">
+<div class="max-w-[1280px] mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-4 w-full md:w-auto">
+                    <!-- Location Dropdown -->
+                    <div class="relative w-full md:w-48 group">
+                        <select id="filterCity" class="w-full bg-surface/30 backdrop-blur-2xl border border-white/12 rounded-lg px-4 py-2.5 text-slate-300 focus:border-primary outline-none appearance-none">
+                            <option value="">All Cities</option>
+                        </select>
+                    </div>
+                    <!-- Sport Dropdown -->
+                    <div class="relative w-full md:w-48 group">
+                        <select id="filterSport" class="w-full bg-surface/30 backdrop-blur-2xl border border-white/12 rounded-lg px-4 py-2.5 text-slate-300 focus:border-primary outline-none appearance-none">
+                            <option value="">All Sports</option>
+                        </select>
+                    </div>
+                    <button id="applyFilters" class="action-primary px-6 py-2.5 rounded-lg font-bold">Filter</button>
+                </div>
+<!-- View Toggles & Sorting -->
+<div class="flex items-center space-x-4 w-full md:w-auto justify-end">
+<div class="flex items-center glass-bg rounded-lg p-1">
+<button class="p-1.5 rounded-md bg-white/10 text-white shadow-sm">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-1.5 rounded-md text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">map</span>
+</button>
+</div>
+<button class="flex items-center space-x-2 text-body-md font-body-md text-slate-300 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">sort</span>
+<span>Sort by: Premium</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-8 py-12">
+    <div id="venuesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Dynamic venues will be rendered here -->
+    </div>
+    <div id="noResults" class="hidden text-center py-20">
+        <p class="text-xl text-slate-400">No venues found matching your criteria.</p>
+    </div>
+</main>
+<!-- Card Body -->
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-2 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-sm">sports_tennis</span>
+<span>Hard Court • Outdoor</span>
+</div>
+<div class="text-right">
+<div class="text-white font-bold">$45<span class="text-slate-400 text-xs font-normal">/hr</span></div>
+</div>
+</div>
+<!-- Amenities -->
+<div class="flex gap-2 mb-6">
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Lighting</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Locker Room</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Pro Shop</span>
+</div>
+<!-- Footer Action -->
+<div class="mt-auto pt-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 border-2 border-surface flex items-center justify-center text-[10px] text-white">JD</div>
+<div class="w-6 h-6 rounded-full bg-slate-600 border-2 border-surface flex items-center justify-center text-[10px] text-white">MK</div>
+<div class="w-6 h-6 rounded-full bg-slate-800 border-2 border-surface flex items-center justify-center text-[10px] text-slate-300">+4</div>
+</div>
+<button class="text-primary text-sm font-semibold hover:text-white transition-colors flex items-center group-hover:translate-x-1 duration-300">
+                            View Details <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-bg rounded-xl overflow-hidden card-hover group cursor-pointer relative flex flex-col h-full">
+<!-- Image Wrapper -->
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+<img alt="Football pitch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Wide angle view of an indoor artificial turf football pitch with bright overhead lighting, empty stadium seating in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX9xLU4LsCmsmZF8uWCJeuzc6yyetptPQZhtY-JtR1kn7Gs-fYEtf5z-5fJFHf_7xX78NcviJ1p0cvC2mul6xy6HNan5pne0E9FF5XFWLmJjOztC7JEot6c-wLdKSpU4pR3nuNCmCauDveJgg_trihf6dy2IXBeBk2y29icIQqOIPNo_VFKxbp8qYJV9nHibTRizxhNlJ4LtPBf4VQUQCt3RHG0FeOe0Zfl9902NIXH2Ljy_5Iv4emuMZ7Y9nkEM5JLx3X6Zm3yW_0"/>
+<!-- Badges -->
+<div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+<div class="bg-primary-container text-on-primary-container text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center space-x-1 shadow-lg">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Verified Partner</span>
+</div>
+<div class="bg-secondary-container/90 text-on-secondary-container backdrop-blur-sm text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg max-w-max">
+                            Prime Time Available
+                        </div>
+</div>
+<div class="absolute top-4 right-4 z-20">
+<button class="w-8 h-8 rounded-full glass-bg flex items-center justify-center text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">favorite_border</span>
+</button>
+</div>
+<!-- Bottom Overlay Info -->
+<div class="absolute bottom-4 left-4 z-20">
+<div class="text-white font-bold text-lg drop-shadow-md">Chelsea Piers Turf</div>
+<div class="text-slate-300 text-sm flex items-center space-x-1 drop-shadow-md">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>Chelsea, NY</span>
+</div>
+</div>
+</div>
+<!-- Card Body -->
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-2 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-sm">sports_soccer</span>
+<span>Turf • Indoor</span>
+</div>
+<div class="text-right">
+<div class="text-white font-bold">$120<span class="text-slate-400 text-xs font-normal">/hr</span></div>
+</div>
+</div>
+<!-- Amenities -->
+<div class="flex gap-2 mb-6">
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Scoreboard</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Showers</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Parking</span>
+</div>
+<!-- Footer Action -->
+<div class="mt-auto pt-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-700 border-2 border-surface flex items-center justify-center text-[10px] text-white">AS</div>
+<div class="w-6 h-6 rounded-full bg-slate-800 border-2 border-surface flex items-center justify-center text-[10px] text-slate-300">+12</div>
+</div>
+<button class="text-primary text-sm font-semibold hover:text-white transition-colors flex items-center group-hover:translate-x-1 duration-300">
+                            View Details <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-bg rounded-xl overflow-hidden card-hover group cursor-pointer relative flex flex-col h-full">
+<!-- Image Wrapper -->
+<div class="relative h-64 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+<img alt="Basketball court" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Premium indoor hardwood basketball court with dramatic spotlighting, high contrast cinematic feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK5SPV1fobn1av2Z5sCzsFna8uifLXSv6FNjobxVuUJ5GXX4uooNh9hQXBwoGEWGGho1rvkhVqysXjKi6pmIgM7FgjqPWPYnxtUGSYZVmncK9O-E92GPj15e6tPLbL71bO8kalIEe4asdOBH3N5Pyxt_w1Y36OHpHd1uP3qmhPF-u3EZyaGYi64qI7RvqGsxXSNhnOjY4EGjOLZw8vG3n7LLLyoIRIYRNg0Z1MQazry4MB_lil_6fGu7CMiOjBMrT3GQQqF_t6jhqf"/>
+<!-- Badges -->
+<div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+<div class="bg-surface-container-high/80 text-white backdrop-blur-md text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-white/10 shadow-lg max-w-max">
+                            New Addition
+                        </div>
+</div>
+<div class="absolute top-4 right-4 z-20">
+<button class="w-8 h-8 rounded-full glass-bg flex items-center justify-center text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">favorite_border</span>
+</button>
+</div>
+<!-- Bottom Overlay Info -->
+<div class="absolute bottom-4 left-4 z-20">
+<div class="text-white font-bold text-lg drop-shadow-md">Brooklyn Nets Training Facility</div>
+<div class="text-slate-300 text-sm flex items-center space-x-1 drop-shadow-md">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>Brooklyn, NY</span>
+</div>
+</div>
+</div>
+<!-- Card Body -->
+<div class="p-5 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-2 text-slate-300 text-sm">
+<span class="material-symbols-outlined text-primary text-sm">sports_basketball</span>
+<span>Hardwood • Indoor</span>
+</div>
+<div class="text-right">
+<div class="text-white font-bold">$85<span class="text-slate-400 text-xs font-normal">/hr</span></div>
+</div>
+</div>
+<!-- Amenities -->
+<div class="flex gap-2 mb-6">
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">A/C</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Towels</span>
+<span class="text-xs text-slate-400 glass-bg px-2 py-1 rounded border-white/5">Recovery Room</span>
+</div>
+<!-- Footer Action -->
+<div class="mt-auto pt-4 border-t border-white/10 flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-800 border-2 border-surface flex items-center justify-center text-[10px] text-slate-300">0</div>
+</div>
+<button class="text-primary text-sm font-semibold hover:text-white transition-colors flex items-center group-hover:translate-x-1 duration-300">
+                            View Details <span class="material-symbols-outlined text-sm ml-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-16 text-center">
+<button class="glass-bg border border-white/20 text-white font-lexend font-medium tracking-wide text-sm px-8 py-3 rounded-full hover:bg-white/10 transition-all duration-300">
+                Load More Venues
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-900 bg-slate-950 mt-auto">
+<div class="max-w-[1280px] mx-auto px-8 py-16 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-lg font-bold text-white font-lexend">
+                COURTSIDE V2
+            </div>
+<div class="flex flex-wrap justify-center gap-6 font-lexend text-xs uppercase tracking-widest text-slate-500">
+<a class="hover:text-white transition-colors subtle-fade" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors subtle-fade" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors subtle-fade" href="#">Venue Partnerships</a>
+<a class="hover:text-white transition-colors subtle-fade" href="#">Support</a>
+</div>
+<div class="text-slate-500 font-lexend text-xs uppercase tracking-widest">
+                © 2024 COURTSIDE V2. ELITE SPORTS CONCIERGE.
+            </div>
+</div>
+</footer>
+    <!-- Courtside v2 Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/courtside-env.js"></script>
+    <script src="../js/courtside-utils.js"></script>
+    <script src="../js/modern-effects.js"></script>
+    <script src="../js/venues.js"></script>
+    <script src="../js/pwa.js"></script>
+</body></html>

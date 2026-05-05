@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Courtside</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/courtside.css" />
+  
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="brand">Courtside</a>
+      <div class="nav-links">
+        <a href="venues.html">Browse</a>
+        <a href="my-bookings.html">My bookings</a>
+        <a href="owner-dashboard.html">Owner</a>
+        <a href="auth.html" id="navAuth">Sign in</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding: 2rem 0;">
+    <div id="adminPanel">
+      <div id="adminHeader" class="admin-header"></div>
+      <div id="adminTabs" class="admin-tabs"></div>
+      <div id="adminContent"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Courtside. Made in Pakistan.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/courtside-env.js"></script>
+  <script src="../js/courtside-utils.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    (async () => {
+      if (!window.Courtside) return;
+      const user = await window.Courtside.getCurrentUser();
+      const navAuth = document.getElementById('navAuth');
+      if (user && navAuth) {
+        navAuth.textContent = 'Sign out';
+        navAuth.href = '#';
+        navAuth.onclick = async (e) => {
+          e.preventDefault();
+          await window.Courtside.client.auth.signOut();
+          window.location.href = 'index.html';
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
+

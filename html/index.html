@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Courtside V2 - Elite Sports Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Lexend:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#3d2f00",
+                    "on-primary-fixed-variant": "#6a3b00",
+                    "primary-container": "#ff9500",
+                    "surface-container-lowest": "#060e20",
+                    "on-tertiary-container": "#004764",
+                    "outline": "#a38d7a",
+                    "on-primary": "#4b2800",
+                    "on-primary-container": "#643700",
+                    "primary": "#ffbd7f",
+                    "tertiary-container": "#00bbfe",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "surface-container-highest": "#2d3449",
+                    "surface-dim": "#0b1326",
+                    "on-error": "#690005",
+                    "tertiary": "#8ad3ff",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-fixed": "#c5e7ff",
+                    "on-secondary-fixed-variant": "#584400",
+                    "background": "#0b1326",
+                    "on-secondary-fixed": "#241a00",
+                    "surface": "#0b1326",
+                    "on-secondary-container": "#6e5700",
+                    "on-surface-variant": "#dbc2ad",
+                    "inverse-on-surface": "#283044",
+                    "on-background": "#dae2fd",
+                    "secondary": "#ffecc0",
+                    "on-surface": "#dae2fd",
+                    "secondary-fixed-dim": "#f1c100",
+                    "inverse-primary": "#8c5000",
+                    "on-tertiary-fixed": "#001e2d",
+                    "outline-variant": "#554334",
+                    "surface-bright": "#31394d",
+                    "secondary-container": "#fecb00",
+                    "on-primary-fixed": "#2d1600",
+                    "surface-tint": "#ffb874",
+                    "surface-container": "#171f33",
+                    "surface-variant": "#2d3449",
+                    "surface-container-high": "#222a3d",
+                    "primary-fixed": "#ffdcbf",
+                    "secondary-fixed": "#ffe08b",
+                    "on-tertiary": "#00344a",
+                    "inverse-surface": "#dae2fd",
+                    "primary-fixed-dim": "#ffb874",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#131b2e",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "1rem",
+                    "gutter": "24px",
+                    "md": "1.5rem",
+                    "unit": "4px",
+                    "xs": "0.5rem",
+                    "xl": "4rem",
+                    "lg": "2.5rem",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Outfit"],
+                    "body-lg": ["Outfit"],
+                    "headline-lg": ["Outfit"],
+                    "display-xl": ["Outfit"],
+                    "headline-md": ["Outfit"],
+                    "label-sm": ["Outfit"],
+                    "lexend": ["Lexend"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-bg {
+            background: rgba(11, 19, 38, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .action-primary {
+            background: linear-gradient(135deg, #ffbd7f 0%, #ff9500 100%);
+        }
+        .magnetic-button {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .magnetic-button:hover {
+            transform: scale(1.05);
+        }
+        .glass-card-hover {
+            transition: all 0.4s ease;
+        }
+        .glass-card-hover:hover {
+            background: rgba(11, 19, 38, 0.6);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .glass-glow-top {
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-slate-950/40 backdrop-blur-md shadow-2xl shadow-black/40 border-b border-white/10">
+<div class="flex justify-between items-center max-w-[1280px] mx-auto px-8 h-20">
+<!-- Brand -->
+<a class="text-2xl font-black italic tracking-tighter text-white dark:text-white font-lexend" href="#">
+                COURTSIDE V2
+            </a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-lexend tracking-tight text-orange-500 font-bold border-b-2 border-orange-500 pb-1 hover:bg-white/5 rounded-lg transition-all duration-300 px-3 py-2" href="venues.html">Explore</a>
+<a class="font-lexend tracking-tight text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg duration-300 px-3 py-2" href="#">Bookings</a>
+<a class="font-lexend tracking-tight text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg duration-300 px-3 py-2" href="#">Memberships</a>
+<a class="font-lexend tracking-tight text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg duration-300 px-3 py-2" href="#">Concierge</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-lexend tracking-tight text-slate-300 font-medium hover:text-white transition-colors px-4 py-2">Sign In</button>
+<button onclick="window.location.href='venues.html'" class="action-primary text-on-primary font-label-sm px-6 py-2 rounded-lg font-bold magnetic-button">Book Now</button>
+<button class="md:hidden text-white ml-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[870px] flex items-center justify-center overflow-hidden">
+<!-- Dynamic Background (Simulated) -->
+<div class="absolute inset-0 bg-surface-container-lowest z-0">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-surface-variant/40 via-background to-background"></div>
+<!-- Abstract Particle Simulation Overlay -->
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 30%, rgba(255, 189, 127, 0.4) 0%, transparent 10%), radial-gradient(circle at 80% 70%, rgba(0, 187, 254, 0.3) 0%, transparent 15%); filter: blur(40px);"></div>
+</div>
+<div class="relative z-10 max-w-[1280px] mx-auto px-gutter text-center flex flex-col items-center">
+<span class="font-label-sm text-primary uppercase tracking-[0.2em] mb-sm bg-primary/10 px-4 py-1 rounded-full glass-border">Elite Access</span>
+<h1 class="font-display-xl text-white md:text-[72px] lg:text-[96px] leading-tight mb-md font-lexend uppercase">
+                    THE FUTURE OF<br/>
+<span class="text-transparent bg-clip-text action-primary">SPORT IS HERE</span>
+</h1>
+<p class="font-body-lg text-slate-300 max-w-2xl mx-auto mb-xl">
+                    Experience world-class facilities and unmatched concierge services. Elevate your game in an environment designed for absolute performance.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button onclick="window.location.href='venues.html'" class="action-primary text-on-primary font-label-sm px-8 py-4 rounded-lg font-bold text-lg magnetic-button shadow-[0_0_20px_rgba(255,149,0,0.4)]">
+                        Join the Elite
+                    </button>
+<button onclick="window.location.href='venues.html'" class="glass-bg glass-border text-white font-label-sm px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        View Facilities
+                    </button>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-[120px] max-w-[1280px] mx-auto px-gutter">
+<div class="text-center mb-[80px]">
+<h2 class="font-headline-lg text-white mb-sm font-lexend uppercase">How It Works</h2>
+<p class="font-body-md text-slate-400 max-w-xl mx-auto">Seamless access to premium sporting experiences, engineered for simplicity and exclusivity.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="glass-bg glass-border rounded-xl p-8 glass-glow-top glass-card-hover relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all duration-500"></div>
+<div class="w-16 h-16 rounded-full bg-surface-bright flex items-center justify-center mb-6 glass-border relative z-10">
+<span class="material-symbols-outlined text-3xl text-primary">search</span>
+</div>
+<h3 class="font-headline-md text-white mb-4 relative z-10">Discover</h3>
+<p class="font-body-md text-slate-400 relative z-10">Browse our curated selection of elite courts, fields, and training facilities across the globe.</p>
+</div>
+<!-- Step 2 -->
+<div class="glass-bg glass-border rounded-xl p-8 glass-glow-top glass-card-hover relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-container/20 rounded-full blur-2xl group-hover:bg-tertiary-container/40 transition-all duration-500"></div>
+<div class="w-16 h-16 rounded-full bg-surface-bright flex items-center justify-center mb-6 glass-border relative z-10">
+<span class="material-symbols-outlined text-3xl text-tertiary-container">calendar_today</span>
+</div>
+<h3 class="font-headline-md text-white mb-4 relative z-10">Reserve</h3>
+<p class="font-body-md text-slate-400 relative z-10">Secure your spot instantly with our real-time availability system and magnetic booking flow.</p>
+</div>
+<!-- Step 3 -->
+<div class="glass-bg glass-border rounded-xl p-8 glass-glow-top glass-card-hover relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl group-hover:bg-primary/40 transition-all duration-500"></div>
+<div class="w-16 h-16 rounded-full bg-surface-bright flex items-center justify-center mb-6 glass-border relative z-10">
+<span class="material-symbols-outlined text-3xl text-primary">sports_score</span>
+</div>
+<h3 class="font-headline-md text-white mb-4 relative z-10">Perform</h3>
+<p class="font-body-md text-slate-400 relative z-10">Arrive at your premium venue where our concierge handles everything. Just focus on your game.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-900 bg-slate-950">
+<div class="max-w-[1280px] mx-auto px-8 py-16 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="text-lg font-bold text-white font-lexend">COURTSIDE V2</span>
+<span class="font-lexend text-xs uppercase tracking-widest text-slate-500">© 2024 COURTSIDE V2. ELITE SPORTS CONCIERGE.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-lexend text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="font-lexend text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300" href="#">Terms of Service</a>
+<a class="font-lexend text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300" href="#">Venue Partnerships</a>
+<a class="font-lexend text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors duration-300" href="#">Support</a>
+</div>
+</div>
+</footer>
+    <!-- Courtside v2 Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/courtside-env.js"></script>
+    <script src="../js/courtside-utils.js"></script>
+    <script src="../js/modern-effects.js"></script>
+    <script src="../js/pwa.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scroll for hero buttons or redirect
+            const bookBtn = document.querySelector('.action-primary');
+            if (bookBtn) bookBtn.addEventListener('click', () => window.location.href = 'venues.html');
+        });
+    </script>
+</body></html>

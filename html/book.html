@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Courtside V2 - Booking Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#3d2f00",
+                        "on-primary-fixed-variant": "#6a3b00",
+                        "primary-container": "#ff9500",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-container": "#004764",
+                        "outline": "#a38d7a",
+                        "on-primary": "#4b2800",
+                        "on-primary-container": "#643700",
+                        "primary": "#ffbd7f",
+                        "tertiary-container": "#00bbfe",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "surface-container-highest": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "on-error": "#690005",
+                        "tertiary": "#8ad3ff",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-secondary-fixed-variant": "#584400",
+                        "background": "#0b1326",
+                        "on-secondary-fixed": "#241a00",
+                        "surface": "#0b1326",
+                        "on-secondary-container": "#6e5700",
+                        "on-surface-variant": "#dbc2ad",
+                        "inverse-on-surface": "#283044",
+                        "on-background": "#dae2fd",
+                        "secondary": "#ffecc0",
+                        "on-surface": "#dae2fd",
+                        "secondary-fixed-dim": "#f1c100",
+                        "inverse-primary": "#8c5000",
+                        "on-tertiary-fixed": "#001e2d",
+                        "outline-variant": "#554334",
+                        "surface-bright": "#31394d",
+                        "secondary-container": "#fecb00",
+                        "on-primary-fixed": "#2d1600",
+                        "surface-tint": "#ffb874",
+                        "surface-container": "#171f33",
+                        "surface-variant": "#2d3449",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed": "#ffdcbf",
+                        "secondary-fixed": "#ffe08b",
+                        "on-tertiary": "#00344a",
+                        "inverse-surface": "#dae2fd",
+                        "primary-fixed-dim": "#ffb874",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#131b2e",
+                        "error": "#ffb4ab"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "sm": "1rem",
+                        "gutter": "24px",
+                        "md": "1.5rem",
+                        "unit": "4px",
+                        "xs": "0.5rem",
+                        "xl": "4rem",
+                        "lg": "2.5rem",
+                        "container-max": "1280px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Outfit"],
+                        "body-lg": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "display-xl": ["Outfit"],
+                        "headline-md": ["Outfit"],
+                        "label-sm": ["Outfit"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-bg {
+            background: rgba(11, 19, 38, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glass-border {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .action-primary {
+            background: linear-gradient(135deg, #ffbd7f 0%, #ff9500 100%);
+        }
+        .magnetic-hover:hover {
+            transform: translate(2px, -2px);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md selection:bg-primary selection:text-on-primary">
+<!-- Navigation TopAppBar -->
+<nav class="sticky top-0 w-full z-50 border-b border-white/10 shadow-2xl shadow-black/40 bg-slate-950/40 backdrop-blur-md">
+<div class="flex justify-between items-center max-w-[1280px] mx-auto px-8 h-20">
+<!-- Brand -->
+<div class="flex items-center">
+<span class="text-2xl font-black italic tracking-tighter text-white font-lexend">COURTSIDE V2</span>
+</div>
+<!-- Nav Links (Desktop) -->
+<div class="hidden md:flex items-center space-x-8 font-lexend font-medium tracking-tight">
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-4 py-2" href="#">Explore</a>
+<a class="text-orange-500 font-bold border-b-2 border-orange-500 pb-1 hover:bg-white/5 rounded-lg transition-all duration-300 px-4 py-2" href="#">Bookings</a>
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-4 py-2" href="#">Memberships</a>
+<a class="text-slate-300 font-medium hover:text-white transition-colors hover:bg-white/5 rounded-lg transition-all duration-300 px-4 py-2" href="#">Concierge</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center space-x-4">
+<button class="text-slate-300 font-medium hover:text-white transition-colors font-lexend text-sm px-4 py-2 hover:bg-white/5 rounded-lg">Sign In</button>
+<button class="action-primary text-on-primary font-bold px-6 py-2 rounded-lg font-lexend text-sm magnetic-hover shadow-lg shadow-primary/20">Book Now</button>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-white/20 ml-4 hidden md:block object-cover" data-alt="Close up portrait of a young man with short hair looking directly at camera, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlwGsTTNiXmn03gVea-GbgrXL663U8aTaDAYQXWZMNEsshJm8q5slnGokRafwHhKZIDosvs50hhKGUUJXLTQahc-m24fq3Ay9-pn_t2FNmS2AD-9Sj_E1FlhCJ_HmNz52rZf9RRSy6likcjEG4ZCYfoesEP6WW2LKvXMScyT01pH8ayfJ6SXltCPuQjVa05WQ5mIrGvadQ17VdSdf0jW0rRI4nk_45BlqnzZYK9oOMqOIg3aeACLY4LZ6PpPwq0ewpFAlVyNwjsmv9"/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow max-w-[1280px] mx-auto w-full px-4 md:px-8 py-12">
+<div class="mb-10">
+<h1 class="font-display-xl text-display-xl text-white mb-2">Reserve Your Court</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Select your sport, date, and secure your premium session.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+<div class="lg:col-span-8 space-y-8">
+    <div id="bookHeader" class="mb-8">
+        <!-- Court info will be rendered here -->
+    </div>
+
+    <!-- Sport Selection -->
+    <section class="glass-bg glass-border rounded-xl p-6 md:p-8 relative overflow-hidden">
+        <div id="sportPicker">
+            <!-- Dynamic sports will be rendered here -->
+        </div>
+    </section>
+
+    <!-- Date Selection -->
+    <section class="glass-bg glass-border rounded-xl p-6 md:p-8 relative overflow-hidden">
+        <div class="mb-4">
+            <label for="bookDate" class="font-label-sm text-on-surface-variant uppercase tracking-widest">Select Date</label>
+            <input type="date" id="bookDate" class="w-full bg-surface-container-low border border-white/10 rounded-lg p-3 text-white focus:border-primary outline-none mt-2">
+        </div>
+        <div id="calendarContainer" class="min-h-[400px]">
+            <!-- Dynamic calendar will be rendered here -->
+        </div>
+    </section>
+
+    <!-- Player Details -->
+    <section class="glass-bg glass-border rounded-xl p-6 md:p-8 relative overflow-hidden">
+        <h2 class="font-headline-md text-white mb-6">Player Details</h2>
+        <form id="bookingForm">
+            <div id="detailsForm" class="space-y-4">
+                <!-- Details fields will be rendered here -->
+            </div>
+        </form>
+    </section>
+</div>
+<span class="text-xs uppercase tracking-wider mb-1">Mon</span>
+<span class="font-headline-md text-headline-md font-bold">12</span>
+</button>
+<button class="flex flex-col items-center p-3 rounded-lg min-w-[70px] border border-primary bg-primary/10 text-primary">
+<span class="text-xs uppercase tracking-wider mb-1">Tue</span>
+<span class="font-headline-md text-headline-md font-bold">13</span>
+</button>
+<button class="flex flex-col items-center p-3 rounded-lg min-w-[70px] glass-border text-on-surface-variant hover:bg-white/5">
+<span class="text-xs uppercase tracking-wider mb-1">Wed</span>
+<span class="font-headline-md text-headline-md font-bold">14</span>
+</button>
+<button class="flex flex-col items-center p-3 rounded-lg min-w-[70px] glass-border text-on-surface-variant hover:bg-white/5">
+<span class="text-xs uppercase tracking-wider mb-1">Thu</span>
+<span class="font-headline-md text-headline-md font-bold">15</span>
+</button>
+<button class="flex items-center justify-center p-3 rounded-lg min-w-[50px] glass-border text-on-surface-variant hover:bg-white/5">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Availability Grid -->
+<div class="space-y-6">
+<!-- Morning -->
+<div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Morning</h3>
+<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">07:00</button>
+<button class="py-3 px-2 rounded-lg bg-surface-container-highest border border-surface-bright text-center text-sm text-on-surface-variant opacity-50 cursor-not-allowed line-through">08:00</button>
+<button class="py-3 px-2 rounded-lg action-primary text-on-primary font-bold text-center text-sm shadow-md shadow-primary/20">09:00</button>
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">10:00</button>
+<button class="py-3 px-2 rounded-lg bg-surface-container-highest border border-surface-bright text-center text-sm text-on-surface-variant opacity-50 cursor-not-allowed line-through">11:00</button>
+</div>
+</div>
+<!-- Afternoon -->
+<div class="pt-4 border-t border-slate-800">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Afternoon</h3>
+<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">12:00</button>
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">13:00</button>
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">14:00</button>
+<button class="py-3 px-2 rounded-lg bg-surface-container-highest border border-surface-bright text-center text-sm text-on-surface-variant opacity-50 cursor-not-allowed line-through">15:00</button>
+<button class="py-3 px-2 rounded-lg glass-border text-center hover:border-primary/50 text-sm text-on-surface transition-colors">16:00</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Panel: Sticky Summary -->
+            <div id="bookSummary" class="space-y-4 mb-8">
+                <!-- Summary will be rendered here -->
+            </div>
+            <button id="confirmBookingBtn" form="bookingForm" type="submit" class="w-full action-primary text-on-primary font-bold py-4 rounded-lg font-lexend text-lg magnetic-hover shadow-xl shadow-primary/20 flex items-center justify-center gap-2">
+                Confirm & Pay
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <p class="text-center text-xs text-on-surface-variant mt-4 font-body-md">Payment securely processed. Free cancellation up to 24h before.</p>
+        </div>
+    </div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-900 bg-slate-950 mt-20">
+<div class="max-w-[1280px] mx-auto px-8 py-16 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-lg font-bold text-white font-lexend">COURTSIDE V2</div>
+<div class="font-lexend text-xs uppercase tracking-widest text-slate-500">© 2024 COURTSIDE V2. ELITE SPORTS CONCIERGE.</div>
+<div class="flex space-x-6 font-lexend text-xs uppercase tracking-widest">
+<a class="text-slate-500 hover:text-white transition-colors subtle-fade" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-white transition-colors subtle-fade" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-white transition-colors subtle-fade" href="#">Venue Partnerships</a>
+<a class="text-slate-500 hover:text-white transition-colors subtle-fade" href="#">Support</a>
+</div>
+</div>
+</footer>
+    <!-- Courtside v2 Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="../js/courtside-env.js"></script>
+    <script src="../js/courtside-utils.js"></script>
+    <script src="../js/modern-effects.js"></script>
+    <script src="../js/smart-pricing.js"></script>
+    <script src="../js/availability-calendar.js"></script>
+    <script src="../js/book.js"></script>
+    <script src="../js/pwa.js"></script>
+</body></html>
